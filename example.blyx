@@ -1,0 +1,9 @@
+use kestrel;
+
+fn main() {
+    let frame = ke_clock(5.0, 50.0, 10.0, 3);
+    println!(at(frame, 0));
+    println!(at(frame, 1));
+    println!(at(frame, 2));
+    println!(at(frame, 3));
+}

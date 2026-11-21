@@ -1,0 +1,6 @@
+frame 0 x=2
+frame 1 x=4.2
+frame 2 x=5.1
+frame 3 x=7.9
+frame 4 x=6.4
+dropped ms=70
