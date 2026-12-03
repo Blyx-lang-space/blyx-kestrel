@@ -1,0 +1,22 @@
+use std::cli;
+use std::text;
+use kestrel;
+
+pub fn kestrel_batch_header() -> str { "previous\tcurrent\talpha" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn kestrel_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 3 { return [-1]; }
+    let raw_previous = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_previous) { return [1]; }
+    let previous = text_number(raw_previous);
+    let raw_current = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_current) { return [2]; }
+    let current = text_number(raw_current);
+    let raw_alpha = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_alpha) { return [3]; }
+    let alpha = text_number(raw_alpha);
+    let result = ke_lerp(previous, current, alpha);
+    [0, result]
+}

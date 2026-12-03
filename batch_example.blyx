@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(kestrel_batch_header());
+    println!(kestrel_batch_record("2\t8\t0.5"));
+    println!(kestrel_batch_record("5\t-5\t0.25"));
+}
